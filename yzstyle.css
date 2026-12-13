@@ -1,0 +1,682 @@
+/* =========================
+   Theme Variables
+   ========================= */
+/* Define color palette and transition for the whole site */
+:root {
+  --primary-color: #e3a5b0a8;   /* Soft pink for primary elements */
+  --secondary-color: #ffdee4;       /* Light pink for backgrounds */
+  --thirdary-color: #b3848f;     /* Darker pink for heading */
+  --accent-color: #e3a5b0;      /* Accent pink for highlights */
+  --bg-color: #f7f3f5;          /* Background color for body */
+  --navbar-bg: #ffffff;         /* Background color for navbar */
+  --text-color: #000000;        /* Main text color */
+  --transition: all 0.3s ease;    /* Smooth transition for interactive elements */
+}
+
+/* =========================
+   Reset & Base Styles
+   ========================= */
+/* Remove default browser spacing and set box-sizing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Set base font size for the document */
+html {
+  font-size: 1vw; /* Responsive base font size */
+}
+
+body {
+  font-family: 'Tt-Chocolate', 'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;   /* Improved readability with line height */
+}
+
+/* =========================
+   Typography
+   ========================= */
+/* Headings styling */
+h1 {      /* In Nav Bar */
+  color: var(--text-color);
+  text-transform: uppercase;  /* All caps for emphasis */
+  font-size: 2.5rem;          /* Larger font size for main heading */
+}
+
+h2, h3 {  /* In Section */
+  padding-bottom: 0.8rem;         /* Space below headings */
+  color: var(--thirdary-color);   /* Use thirdary color for headings */
+  text-transform: uppercase;      /* All caps for emphasis */
+  font-size: 2.5rem;
+}
+
+/* Paragraphs styling */
+p {
+  color: var(--text-color);
+	text-align: justify;  /* Paragraphs are justified for neatness */
+  font-size: 1.1rem;
+  color: var(--text-color);
+}
+
+/* =========================
+   Nav Bar
+   ========================= */
+.navbar {
+  background-color:var(--navbar-bg);
+  display: flex;
+  justify-content: space-between; /* Space between logo and links */
+  align-items: center;
+  padding: 1vw 2vw;               /* Space around the navbar */
+  flex-wrap: wrap;
+  text-transform: uppercase;      /* All caps for emphasis */
+}
+
+.logo {
+  font-size: 1.5rem;                /* Logo font size */
+  text-decoration: none;          /* Remove underline from logo */
+}
+
+.nav-links {
+  list-style: none;   /* Remove bullet points from list */
+  display: flex;      /* Flexbox for horizontal layout */
+  gap: 2vw;          /* Space between links */
+}
+
+.nav-links li a {
+  color: var(--text-color);       /* Main text color for links */
+  font-size: 1.5rem;
+  text-decoration: none;         /* Remove underline from links */
+  font-weight: bold;          /* Make links bold */
+  transition: var(--transition); /* Smooth transition for hover effects */
+}
+
+.nav-links li a:hover {
+  color: var(--accent-color);   /* Change color on hover */
+}
+
+/* =========================
+   Hamburger Nav Bar for Mobile
+   ========================= */
+.menu-toggle {
+  display: none;      /* Hidden by default, shown on mobile */
+  background: none;   /* No background for the button */
+  color: var(--accent-color);
+  font-size: 2rem;
+  border: none;
+  margin: 0 1rem 0.5rem 0.5rem;
+}
+
+/* =========================
+   Main Content Layout
+   ========================= */
+main {
+  max-width: 96vw;      /* Limit main content width */
+  margin: auto;         /* Center the main content */
+  padding-bottom: 5vw;  /* Space at the bottom */
+}
+
+section {
+  margin-bottom: 5vw;   /* Space between sections */
+  padding: 0.1vw 9vw;   /* Space around the section */
+}
+
+/* =========================
+   Intro Section - Left container(text) and Right container(image)
+   ========================= */
+/* Make intro section full viewport width with colored background */
+#intro {
+  background-color: var(--primary-color); 
+  width: 100vw;         /* Full viewport width */
+  position: relative;   /* Position relative for absolute children */
+  left: 50%;            /* Center the section */
+  right: 50%;           /* Center the section */
+  margin-left: -50vw;   /* Offset to center */
+  margin-right: -50vw;  /* Offset to center */
+}
+
+.intro-container {
+  display: flex;            /* Flexbox for layout */
+  flex-wrap: wrap;          /* Allow wrapping on smaller screens */
+  align-items: center;      /* Center items vertically */
+  justify-content: center;  /* Center items horizontally */
+  max-width: 80vw;          /* Limit width for intro section */
+  margin: auto;             /* Center the container */
+  gap: 5vw;                 /* Space between Left container(text) and Right container(image) */
+}
+
+/* =========================
+   Intro Section - Left container(text)
+   ========================= */
+.intro-text {
+  flex: 1 1 300px;          /* Take up remaining space */
+  min-width: 220px;         /* Minimum width for text container */
+}
+
+.intro-text h1 {
+  text-align: right;          /* Align text to the right */
+  font-size: 5vw;             /* Stronger and more attention-grabbing */
+  color: var(--bg-color);     /* Contrast with background */
+  text-transform: uppercase;  /* All caps for emphasis */
+  position: relative;         /* Position relative for z-index */
+  z-index: 2;                 /* Higher than the image */
+}
+
+.intro-text h2 {
+  font-size: 4vw;
+  color: var(--text-color);
+  margin-top: 0.5em;
+  text-transform: uppercase; /* All caps for emphasis */
+}
+
+/* =========================
+   Intro Section - Right container(image)
+   ========================= */
+.intro-image {
+  flex: 1 1 300px;
+  min-width: 220px;
+  text-align: center;
+  position: relative;
+  z-index: 1;     /* Lower than the intro-text h1 */
+}
+
+.intro-image img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================
+   Intro Section - Animation
+   ========================= */
+/* Animate intro text */
+.intro-text h1,
+.intro-text h2 {
+  opacity: 0;
+}
+
+/* Animate intro text h1 from Right */
+.animate-intro-h1 {
+  animation: slideInRight 1s ease-out forwards; /* delayed by 0.5s */
+}
+
+/* Animate intro text h2 from Left */
+.animate-intro-h2 {
+  animation: slideInLeft 0.5s ease-out forwards;
+}
+
+/* Animate intro image from Right */
+.animate-intro-image {
+  animation: slideInRight 1s ease-out forwards; /* delayed by 0.5s */
+}
+
+/* Remove margin-bottom for intro and about to make them stick together */
+#intro {
+  margin-bottom: 0;
+}
+
+#about {
+  margin-top: 0;
+}
+
+/* =========================
+   About Section
+   ========================= */
+#about {
+  background-color: var(--secondary-color); /* Light pink background */
+  width: 100vw;                             /* Full viewport width */
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 4vw 0;
+}
+
+.about-container {
+  max-width: 80vw;    /* Limit width for about section */
+  margin: 0 auto;     /* Center horizontally */
+  padding: 0 1vw;
+}
+
+.about-container p {
+  font-size: 1.2rem; 
+}
+
+/* =========================
+   Skills Section
+   ========================= */
+/* Skills section with grid layout */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2vw;
+  align-items: stretch;
+}
+
+/* Inside each skill card */
+.skill-card {
+  background-color: #fce5f3;
+  padding: 1.5vw;
+  border-radius: 1vw;
+  box-shadow: 0 2px 8px rgba(200, 100, 150, 0.2);
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
+}
+
+.skill-card h3 {
+  color: #d96fa8;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  min-height: 3.84rem; /* Keeps card titles and skill lists aligned */
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1vw;
+}
+
+/* Skill list styling */
+.skill-list {
+  list-style: none;
+  padding: 0;
+  margin: 0; 
+}
+
+.skill-list li {
+  display: grid;
+  grid-template-rows: 1.4rem 0.8vw;
+  align-items: center;
+  gap: 0.3vw;
+  margin-bottom: 0.88vw;
+}
+
+/* Skill name styling */
+.skill-name { 
+  display: block;
+  width: 100%;
+  height: 1.4rem;
+  font-size: 1.05rem;
+  line-height: 1.4rem;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Skill bar styling */
+.skill-bar {
+  width: 100%;
+  height: 0.8vw;
+  min-height: 6px;
+  background: var(--navbar-bg);
+  border-radius: 0.5vw;
+  overflow: hidden;
+}
+
+/* Skill level fill */
+.skill-level {
+  height: 100%;
+  background: #d96fa8;
+  border-radius: 0.5vw;
+  transition: width 1s;
+}
+
+
+/* =========================
+   Projects Section
+   ========================= */
+/* Make the entire project block clickable */
+.project-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Project block style */
+.project {
+  background: var(--navbar-bg);
+  display: flex;
+  flex-wrap: wrap;      /* Allow wrapping for smaller screens */
+  align-items: center;  /* Center items vertically */
+  gap: 2vw;
+  margin-bottom: 3vw;
+  padding: 2vw;
+  border-radius: 1vw;
+  box-shadow: 0 0 1vw rgba(255,182,193, 0.5);
+  transition: var(--transition);
+}
+
+/* Project hover effect */
+.project:hover {
+  transform: translateY(-0.5vw);
+  box-shadow: 0 8px 2vw rgba(255, 182, 193, 0.3);
+}
+
+/* Project title */
+.project h3{
+  color: #d96fa8;
+  font-size: 2.3rem;
+}
+
+/* Button inside project card */
+.view-repo {
+  background: var(--accent-color);
+  color: var(--navbar-bg);
+  font-family: 'Tt-Chocolate', 'Segoe UI', cursive;   /* Font family for the button */
+  font-size: 1.2vw;
+  font-weight: bold;
+  padding: 1vw 2vw;     /* Padding for the button */
+  border: none;
+  border-radius: 2vw;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: var(--transition);
+  display: block;       /* Make the button a block element */
+  margin-left: auto;    /* Push the button to the right */
+  margin-top: 1vw;      /* Space above the button */
+}
+
+/* Hover effect for the button */
+.view-repo:hover {
+  background: #c85b98;
+  cursor: pointer;
+}
+
+/* =========================
+   Contact Section
+   ========================= */
+form input, form textarea {
+  width: 100%;
+  padding: 1vw;
+  margin-bottom: 2vw;
+  border-radius: 0.5vw;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+form textarea {
+  min-height: 10rem;
+  line-height: 1.6;
+  resize: vertical;
+  overflow-y: auto;
+}
+
+/* All button styling */
+button {
+  background: var(--accent-color);
+  color: var(--navbar-bg);
+  font-family: 'Tt-Chocolate', 'Segoe UI', cursive;
+  font-size: 1.2vw;
+  font-weight: bold;
+  padding: 1vw 2vw;       /* Padding for the button */
+  border: none;
+  border-radius: 2vw;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: var(--transition);
+  display: block;         /* Make the button a block element */
+  margin-left: auto;      /* Push the button to the right */
+  margin-top: 1vw;        /* Space above the button */
+}
+
+/* Button hover effect */
+button:hover {
+  background: #f06292;
+  transform: scale(1.05); /* Slightly enlarge on hover */
+}
+
+/* =========================
+   Footer
+   ========================= */
+footer {
+  background-color: var(--navbar-bg);
+  color: var(--text-color);
+  text-align: center;       /* Center the footer text */
+  width: 100vw;             /* Make footer full viewport width */
+  margin: 0 auto;           /* Center the footer block itself */
+  padding: 1rem 0;          /* Add vertical padding */
+}
+
+footer p {
+  margin: 0 auto;          /* Center the paragraph inside footer */
+  display: inline-block;   /* Shrink to fit content, keeps it centered */
+}
+
+footer a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+/* =========================
+   Back To Top Button
+   ========================= */
+/* Floating button for scrolling to top */
+#backToTop {
+  background-color: var(--accent-color);
+  color: white;
+  font-weight: bold;
+  font-size: 1.2vw;
+  position: fixed;
+  bottom: 1.9vw;
+  right: 1.9vw;
+  padding: 0.625rem 1rem;
+  display: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#backToTop:hover {
+  background: #f06292;
+  transform: scale(1.05);    /* Slightly enlarge on hover */
+}
+
+/* =========================
+   Hidden Elements with .hidden class
+   ========================= */
+.hidden {
+  display: none;  
+}
+
+/* =========================
+   Keyframes for slide-in animations
+   ========================= */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100vw);  /* Start from the left */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100vw); /* Start from the right */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================
+   Responsive Styles 
+   ========================= */
+/* Media queries for responsive design */
+@media (max-width: 1200px) {
+  html {
+    font-size: 15px;
+  }
+
+  h2 {
+    text-align: center;
+  }
+
+  button {
+    font-size: 0.9rem;
+    padding: 2vw 3vw;
+  }
+
+  .logo {
+    margin-left: 1rem;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    display: none;
+    width: 100%;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li a {
+    margin-left: 1rem;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .intro-container {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .intro-text,
+  .intro-image {
+    margin: 0;
+    text-align: center;
+  }
+
+  .intro-text h1,
+  .intro-text h2 {
+    text-align: center;
+    font-size: 2rem;
+  }
+
+  .about-container {
+    padding-left: 1rem;     /* Won't stick to the edge */
+    padding-right: 1rem;    /* Won't stick to the edge */
+    flex-direction: column; /* Stack elements vertically */
+	  text-align: center;     /* Center text for mobile */
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr; /* Single column for mobile */
+  }
+
+  .skill-card {
+    margin-bottom: 3vw;   /* Space below each skill card */;
+  }
+
+  .skill-card h3 {
+    font-size: 1.8rem;
+    margin: 2.5vw 0;      /* Space below the skill card title */
+  }
+
+  .skill-list {
+    margin: 0 1.8rem;      /* Add margin left and right to skill list */
+  }
+
+  .skill-name { 
+    font-size: 1.2rem;      /* Font size for skill name */
+    margin-bottom: 0.5vw;   /* Space below the skill name */
+  }
+
+  #projects {
+    padding-left: 1rem;     /* Won't stick to the edge */
+    padding-right: 1rem;    /* Won't stick to the edge */
+    box-sizing: border-box; /* Ensure padding is included in width */
+  }
+
+  .project {
+	  flex-direction: column;
+	  align-items: center;
+    padding-left: 1rem;     /* Won't stick to the edge */
+    padding-right: 1rem;    /* Won't stick to the edge */
+    width: 100%;            /* Full width for mobile */
+    box-sizing: border-box; /* Ensure padding is included in width */
+  }
+
+  .project h3{
+    font-size: 1.8rem;
+  }
+
+  .view-repo {
+    font-size: 0.9rem;
+    padding: 2vw 3vw;
+    border-radius: 5vw;
+  }
+
+  #contact {
+    padding-left: 1rem;   /* Won't stick to the edge */
+    padding-right: 1rem;  /* Won't stick to the edge */
+    box-sizing: border-box; /* Ensure padding is included in width */
+  }
+  
+  button[type="submit"] {
+    border-radius: 5vw;
+  }
+  
+  #backToTop {
+    font-size: 2vw;
+  }
+}
+
+@media (max-width: 900px) {
+  html { 
+    font-size: 2.5vw; 
+  }
+
+  .intro-container { 
+    flex-direction: column; 
+    gap: 3vw; }
+
+  .skills-grid { 
+    grid-template-columns: 1fr; 
+  }
+
+  .project { 
+    flex-direction: column; 
+    align-items: center; 
+  }
+}
+
+@media (max-width: 600px) {
+  html { 
+    font-size: 3vw; 
+  }
+
+  main { 
+    padding: 0 2vw; 
+  }
+
+  .about-container, #projects, #contact { 
+    padding-left: 2vw; 
+    padding-right: 2vw; 
+  }
+
+  .skill-card { 
+    padding: 2vw 1vw; 
+  }
+
+  #backToTop {
+    right: 4vw;    /* Increase distance from right edge on mobile */
+    bottom: 4vw;   /* Optionally increase bottom spacing too */
+    font-size: 3vw;
+    padding: 0.8rem 1.2rem;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
